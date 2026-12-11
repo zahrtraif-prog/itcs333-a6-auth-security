@@ -1,6 +1,13 @@
 <?php
 declare(strict_types=1);
 // ITCS333 A6 reference solution — logout.
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+    'httponly' => true,
+    'samesite' => 'Lax',
+]);
 session_start();
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {
